@@ -1,0 +1,19 @@
+---
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" class="site-logo">
+      🎵 Musikkbingo
+    </a>
+    <nav class="site-nav">
+      <a href="/" class:list={['nav-link', { 'nav-link--active': currentPath === '/' }]}>
+        Lag kort
+      </a>
+      <a href="/om" class:list={['nav-link', { 'nav-link--active': currentPath === '/om' }]}>
+        Om musikkbingo
+      </a>
+    </nav>
+  </div>
+</header>

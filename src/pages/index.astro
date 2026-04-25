@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CardGenerator from '../components/CardGenerator';
+import AdUnit from '../components/AdUnit';
+---
+
+<BaseLayout
+  title="Musikkbingo — Lag og print musikkbingo-ark gratis"
+  description="Lag og print musikkbingo-ark helt gratis. Velg fra ferdiglagde kategorier eller skriv inn egne sanger."
+>
+  <h1 class="page-title" data-no-print>Lag musikkbingo-kort</h1>
+  <p class="page-subtitle" data-no-print>
+    Velg kategori, still inn størrelse, og print ut unike bingo-kort til alle spillerne.
+  </p>
+
+  <AdUnit slot="1234567890" format="horizontal" client:load />
+
+  <CardGenerator client:load />
+</BaseLayout>

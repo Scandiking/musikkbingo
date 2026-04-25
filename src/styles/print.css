@@ -1,0 +1,98 @@
+@media print {
+  /* Page setup */
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+
+  /* Hide all UI chrome */
+  .site-header,
+  .site-footer,
+  .site-nav,
+  .ad-unit,
+  .generator-controls,
+  .print-bar,
+  [data-no-print] {
+    display: none !important;
+  }
+
+  /* Hide card header — no title/number on print */
+  .bingo-card-header {
+    display: none !important;
+  }
+
+  body { background: white; }
+
+  .site-main {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .generator { gap: 0; }
+
+  .cards-output { gap: 0; }
+
+  /* Two cards per A4 page.
+     Printable height = 297mm - 2*15mm = 267mm.
+     Two cards of 130mm + 5mm gap between = 265mm. */
+  .bingo-card {
+    width: 180mm;
+    height: 130mm;
+    margin: 0 auto;
+    padding: 4mm;
+    display: flex;
+    flex-direction: column;
+    box-shadow: none;
+    border: 1.5px solid #000;
+    border-radius: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Gap between the two cards on the same page */
+  .cards-output > div:nth-child(2n-1) .bingo-card {
+    margin-bottom: 5mm;
+  }
+
+  /* Page break after every second card */
+  .cards-output > div:nth-child(2n) {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  /* No trailing blank page after last card */
+  .cards-output > div:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  /* Grid stretches to fill card height */
+  .bingo-grid {
+    flex: 1;
+    min-height: 0;
+    gap: 2px;
+    grid-auto-rows: 1fr;
+  }
+
+  .bingo-square {
+    aspect-ratio: unset;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: white !important;
+    padding: 2px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bingo-square--free {
+    background: #d1fae5 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bingo-square-text {
+    font-size: 7pt;
+    line-height: 1.2;
+  }
+}
